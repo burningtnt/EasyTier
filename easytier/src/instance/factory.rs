@@ -164,7 +164,7 @@ impl InstanceFactory for NativeInstanceFactory {
         config: TomlConfig,
         (): Self::CreateContext,
     ) -> Result<Arc<Self::Instance>, Self::Error> {
-        let executor = if self.compact_runtime {
+        let executor = if self.compact_runtime || self.runtime_handle.is_some() { // Terracotta: Respect self.runtime_handle
             None
         } else if let Some(executor) = &self.shared_executor {
             Some(executor.clone())
